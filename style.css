@@ -1,0 +1,666 @@
+:root {
+  --spin-speed: 8s;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Background */
+body {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  background: linear-gradient(to right, #87ceeb, #aee1f9);
+  animation: dayNight 20s linear infinite;
+}
+
+@keyframes dayNight {
+  0% {
+    background: linear-gradient(to right, #e7c392, #d4b052ff);
+  }
+  50% {
+    background: linear-gradient(to right, #87ceeb, #4b7e92);
+  }
+  75% {
+    background: linear-gradient(to right, #143a49, #1f3572);
+  }
+  100% {
+    background: linear-gradient(to right, #1a2e5a, #0e1a3a);
+  }
+}
+
+/* Sun & Moon */
+.sun,
+.moon {
+  position: absolute;
+  top: 60px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.sun {
+  background: yellow;
+  box-shadow: 0 0 40px yellow;
+  animation: sunMove 20s linear infinite;
+}
+
+.moon {
+  background: #ddd;
+  box-shadow: 0 0 20px #ddd;
+  animation: moonMove 20s linear infinite;
+}
+
+@keyframes sunMove {
+  0% {
+    left: 10%;
+    opacity: 1;
+  }
+  49% {
+    left: 80%;
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes moonMove {
+  0%,
+  49% {
+    opacity: 0;
+  }
+  50% {
+    left: 80%;
+    opacity: 1;
+  }
+  100% {
+    left: 10%;
+    opacity: 1;
+  }
+}
+
+/* Stars */
+.stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  animation: starsFade 20s linear infinite;
+}
+
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0;
+  animation: blink 2s infinite alternate;
+}
+
+@keyframes starsFade {
+  0%,
+  49% {
+    opacity: 0;
+  }
+  50%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 2;
+  }
+}
+
+/* Ground */
+.ground {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100px;
+  background: #228b22;
+  z-index: 1;
+}
+
+/* Scene layout */
+.scene {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  z-index: 2;
+}
+
+/* Windmill */
+.turbine {
+  position: relative;
+  width: 160px;
+  height: 400px;
+}
+
+.tower {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 90%;
+  width: 50px;
+  background: linear-gradient(180deg, #fff 0%, #ccc 70%);
+  clip-path: polygon(45% 0%, 55% 0%, 100% 100%, 0% 100%);
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.hub {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  width: 35px;
+  height: 35px;
+  background: #e6e1db;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: spin var(--spin-speed) linear infinite;
+}
+
+.hub::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  background: #aaa;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.blade {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  width: 170px;
+  height: 18px;
+  background: linear-gradient(180deg, #fff, #f1f1f1);
+  transform-origin: left center;
+  border-radius: 12px 50% 50% 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.blade::after {
+  content: "";
+  position: absolute;
+  right: -18px;
+  top: 0;
+  width: 0;
+  height: 0;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-left: 18px solid #f6f6f6;
+}
+
+.b1 {
+  transform: rotate(0deg) translateX(22px);
+}
+
+.b2 {
+  transform: rotate(120deg) translateX(22px);
+}
+
+.b3 {
+  transform: rotate(240deg) translateX(22px);
+}
+
+@keyframes spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Move House & Lamps Up */
+.house,
+.street-lamp {
+  transform: translateY(-50px);
+}
+
+/* House */
+.house {
+  position: relative;
+  width: 280px;
+  height: 200px;
+  background: #ffe4b5;
+  border: 3px solid #333;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.roof {
+  position: absolute;
+  top: -25px;
+  left: -10px;
+  width: 300px;
+  height: 25px;
+  background: #8b0000;
+  border: 3px solid #333;
+  border-radius: 4px;
+}
+
+.door {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 100px;
+  background: #8b4513;
+  border: 3px solid #333;
+  border-radius: 3px;
+}
+
+.knob {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  background: gold;
+  border-radius: 50%;
+}
+
+.window {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: #fff;
+  border: 3px solid #333;
+  border-radius: 3px;
+}
+
+.window.left {
+  left: 30px;
+  top: 40px;
+}
+
+.window.right {
+  right: 30px;
+  top: 40px;
+}
+
+.top-floor {
+  position: absolute;
+  top: -155px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  height: 130px;
+  background: #ffdead;
+  border: 3px solid #333;
+  border-radius: 4px;
+}
+
+.top-roof {
+  position: absolute;
+  top: -20px;
+  left: -5px;
+  width: 230px;
+  height: 20px;
+  background: #8b0000;
+  border: 3px solid #333;
+  border-radius: 3px;
+}
+
+.top-window {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background: #fff;
+  border: 3px solid #333;
+  border-radius: 3px;
+  top: 35px;
+}
+
+.top-window.left {
+  left: 30px;
+}
+
+.top-window.right {
+  right: 30px;
+}
+
+.chimney {
+  position: absolute;
+  top: -80px;
+  left: 160px;
+  width: 40px;
+  height: 60px;
+  background: #8b0000;
+  border: 3px solid #8b0000;
+}
+
+.smoke {
+  position: absolute;
+  top: -80px;
+  left: 170px;
+  border-radius: 50%;
+  background: rgba(200, 200, 200, 0.7);
+  animation: smokeUp 10s linear infinite;
+}
+
+.smoke:nth-child(2) {
+  width: 15px;
+  height: 15px;
+  animation-delay: 0s;
+  left: 165px;
+}
+
+.smoke:nth-child(3) {
+  width: 25px;
+  height: 25px;
+  animation-delay: 1s;
+  left: 175px;
+}
+
+.smoke:nth-child(4) {
+  width: 20px;
+  height: 20px;
+  animation-delay: 2s;
+  left: 168px;
+}
+
+.smoke:nth-child(5) {
+  width: 30px;
+  height: 30px;
+  animation-delay: 3s;
+  left: 172px;
+}
+
+.smoke:nth-child(6) {
+  width: 12px;
+  height: 12px;
+  animation-delay: 4s;
+  left: 170px;
+}
+
+.smoke:nth-child(7) {
+  width: 28px;
+  height: 28px;
+  animation-delay: 5s;
+  left: 178px;
+}
+
+.smoke:nth-child(8) {
+  width: 18px;
+  height: 18px;
+  animation-delay: 6s;
+  left: 166px;
+}
+
+.smoke:nth-child(9) {
+  width: 22px;
+  height: 22px;
+  animation-delay: 7s;
+  left: 174px;
+}
+
+@keyframes smokeUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-90px) scale(1.5);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-180px) scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* Street Lamps */
+.street-lamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 40px;
+}
+
+.lamp-bulb {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 rgba(255, 255, 200, 0);
+  animation: bulbGlow 20s linear infinite;
+}
+
+.lamp-post {
+  width: 6px;
+  height: 140px;
+  background: #400303;
+  border-radius: 3px;
+}
+
+@keyframes bulbGlow {
+  0%,
+  49% {
+    background: #fff;
+    box-shadow: none;
+  }
+  60%,
+  100% {
+    background: #ffd966;
+    box-shadow: 0 0 20px #ffd966, 0 0 35px #ffcc33;
+  }
+}
+
+/* Trees */
+.tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 40px;
+  position: relative;
+  bottom: 20px;
+}
+
+.trunk {
+  width: 20px;
+  height: 80px;
+  background: #8b4513;
+}
+
+.leaves {
+  width: 120px;
+  height: 120px;
+  background: green;
+  border-radius: 50%;
+  margin-bottom: -30px;
+}
+
+/* Clouds */
+.cloud {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  opacity: 0.85;
+  animation: moveClouds 60s linear infinite, dayNightVisibility 20s linear infinite;
+}
+
+.cloud1 {
+  width: 180px;
+  height: 100px;
+  top: 40px;
+  left: -200px;
+  animation-duration: 50s;
+}
+
+.cloud1::before {
+  content: "";
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  top: -30px;
+  left: 20px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.cloud1::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  top: -20px;
+  right: 20px;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.cloud2 {
+  width: 140px;
+  height: 70px;
+  top: 120px;
+  left: -200px;
+  animation-duration: 60s;
+}
+
+.cloud2::before,
+.cloud2::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.cloud2::before {
+  width: 80px;
+  height: 80px;
+  top: -20px;
+  left: 10px;
+}
+
+.cloud2::after {
+  width: 100px;
+  height: 100px;
+  top: -30px;
+  right: 10px;
+}
+
+.cloud3 {
+  width: 160px;
+  height: 80px;
+  top: 180px;
+  left: -250px;
+  animation-duration: 70s;
+}
+
+.cloud3::before,
+.cloud3::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.cloud3::before {
+  width: 80px;
+  height: 80px;
+  top: -20px;
+  left: 10px;
+}
+
+.cloud3::after {
+  width: 100px;
+  height: 100px;
+  top: -30px;
+  right: 10px;
+}
+
+@keyframes moveClouds {
+  0% {
+    transform: translateX(-200px);
+  }
+  100% {
+    transform: translateX(120vw);
+  }
+}
+
+@keyframes dayNightVisibility {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Birds */
+.bird {
+  position: absolute;
+  width: 30px;
+  height: 20px;
+  background: transparent;
+  animation: birdFly 15s linear infinite, dayNightVisibility 20s linear infinite;
+}
+
+.bird::before,
+.bird::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 2px;
+  background: black;
+  top: 10px;
+}
+
+.bird::before {
+  left: 0;
+  transform: rotate(30deg);
+}
+
+.bird::after {
+  right: 0;
+  transform: rotate(-30deg);
+}
+
+@keyframes birdFly {
+  0% {
+    left: -50px;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
